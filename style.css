@@ -5168,3 +5168,386 @@ nav a:hover {
     }
 
 }
+/* =========================================================
+   NISHTHA — CINEMATIC 3D PHOTO
+   Blended into existing galaxy background
+========================================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   3D PHOTO CONTAINER
+--------------------------------------------------------- */
+
+.hero-photo-3d {
+
+    position: absolute;
+
+    right: 5%;
+    top: 50%;
+
+    width: 420px;
+    height: 650px;
+
+    transform:
+        translateY(-50%)
+        perspective(1400px)
+        rotateX(0deg)
+        rotateY(0deg);
+
+    transform-style: preserve-3d;
+
+    z-index: 4;
+
+    --rx: 0deg;
+    --ry: 0deg;
+    --px: 0px;
+    --py: 0px;
+
+    transition:
+        transform 0.12s ease-out;
+
+    pointer-events: auto;
+}
+
+
+/* ---------------------------------------------------------
+   PHOTO
+--------------------------------------------------------- */
+
+.nishtha-photo {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 650px;
+
+    object-fit: contain;
+
+    transform:
+
+        translateX(-50%)
+
+        translate3d(
+            var(--px),
+            var(--py),
+            70px
+        )
+
+        rotateX(var(--rx))
+        rotateY(var(--ry));
+
+    transform-style: preserve-3d;
+
+    /* Makes the image blend into the galaxy */
+    -webkit-mask-image:
+
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 5%,
+            black 88%,
+            transparent 100%
+        );
+
+    mask-image:
+
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 5%,
+            black 88%,
+            transparent 100%
+        );
+
+    filter:
+
+        drop-shadow(
+            0 25px 35px
+            rgba(0,0,0,0.55)
+        )
+
+        drop-shadow(
+            0 0 30px
+            rgba(142,92,255,0.20)
+        );
+
+    will-change: transform;
+
+    transition:
+        filter 0.4s ease;
+}
+
+
+/* ---------------------------------------------------------
+   BACKGROUND LIGHT BEHIND YOU
+--------------------------------------------------------- */
+
+.hero-photo-glow {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 380px;
+    height: 560px;
+
+    transform:
+        translate(-50%, -50%)
+        translateZ(-100px);
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+
+            rgba(180,140,255,0.28) 0%,
+
+            rgba(120,80,255,0.18) 28%,
+
+            rgba(80,50,180,0.10) 48%,
+
+            transparent 75%
+        );
+
+    filter: blur(35px);
+
+    opacity: 0.85;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* ---------------------------------------------------------
+   CINEMATIC LIGHT ON BODY
+--------------------------------------------------------- */
+
+.photo-light {
+
+    position: absolute;
+
+    top: 50px;
+    left: 50%;
+
+    width: 180px;
+    height: 500px;
+
+    transform:
+        translateX(-50%)
+        translateZ(100px);
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            transparent 0%,
+
+            rgba(255,255,255,0.04) 35%,
+
+            rgba(210,190,255,0.13) 50%,
+
+            rgba(255,255,255,0.04) 65%,
+
+            transparent 100%
+        );
+
+    filter: blur(28px);
+
+    opacity: 0.5;
+
+    pointer-events: none;
+
+    mix-blend-mode: screen;
+}
+
+
+/* ---------------------------------------------------------
+   GROUND SHADOW
+--------------------------------------------------------- */
+
+.hero-photo-shadow {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 5px;
+
+    width: 270px;
+    height: 55px;
+
+    transform:
+        translateX(-50%)
+        translateZ(-60px);
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            rgba(0,0,0,0.65),
+            transparent 70%
+        );
+
+    filter: blur(12px);
+
+    pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------
+   SUBTLE FLOATING ANIMATION
+--------------------------------------------------------- */
+
+@keyframes nishthaFloat {
+
+    0% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -8px;
+    }
+
+    100% {
+        margin-top: 0;
+    }
+}
+
+.hero-photo-3d {
+
+    animation:
+        nishthaFloat 5s ease-in-out infinite;
+
+}
+
+
+/* ---------------------------------------------------------
+   HOVER GLOW
+--------------------------------------------------------- */
+
+.hero-photo-3d:hover .nishtha-photo {
+
+    filter:
+
+        drop-shadow(
+            0 30px 45px
+            rgba(0,0,0,0.65)
+        )
+
+        drop-shadow(
+            0 0 45px
+            rgba(150,100,255,0.30)
+        );
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 1200px) {
+
+    .hero-photo-3d {
+
+        right: 4%;
+
+        width: 440px;
+        height: 680px;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .hero-photo-3d {
+
+        right: -2%;
+
+        width: 320px;
+        height: 520px;
+
+        opacity: 0.9;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+
+        overflow: hidden;
+
+    }
+
+    .hero-photo-3d {
+
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        margin:
+            10px auto
+            0;
+
+        width: 280px;
+        height: 430px;
+
+        transform:
+            perspective(1000px)
+            rotateX(0deg)
+            rotateY(0deg);
+
+    }
+
+    .nishtha-photo {
+
+        max-height: 430px;
+
+    }
+
+    .hero-photo-glow {
+
+        width: 260px;
+        height: 390px;
+
+    }
+
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-photo-3d {
+
+        animation: none;
+
+    }
+
+}
